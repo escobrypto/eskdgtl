@@ -132,34 +132,43 @@
     background-image:radial-gradient(circle,rgba(255,255,255,.8) .6px,transparent 1px),radial-gradient(circle,rgba(255,255,255,.35) .5px,transparent 1px);background-size:160px 160px,100px 100px;background-position:0 0,50px 70px;
     -webkit-mask:linear-gradient(#000,transparent 70%);mask:linear-gradient(#000,transparent 70%)}
 
-  /* ===== work (compact) ===== */
-  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(36px,5vh,60px)}
-  .tile{display:block;position:relative}
-  .tile .fig{position:relative;overflow:hidden;background:#0a0a10;aspect-ratio:16/10;border:1px solid var(--line);transition:border-color .3s,transform .5s var(--ease)}
-  .tile:hover .fig{border-color:rgba(34,211,238,.6);transform:translateY(-4px)}
-  .tile .fig::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(133,61,255,.18),transparent 45%,rgba(34,211,238,.14));opacity:0;transition:opacity .3s;z-index:3}
-  .tile:hover .fig::after{opacity:1}
-  .tile .fig>img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-  .tile .fig.app>img{object-fit:contain;background:#000}
-  .tile .fig .ph{position:absolute;inset:0;display:none;align-items:flex-end;padding:12px;background:radial-gradient(circle,rgba(232,232,240,.12) 1px,transparent 1.5px) 0 0/10px 10px}
-  .tile .fig.missing .ph{display:flex}.tile .fig.missing>img{display:none}
-  .tile .fig .ph span{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--dim);background:var(--bg);padding:5px 7px}
-  .tile .fig .ph span code{color:var(--txt)}
-  .tile .fig .live{position:absolute;inset:0;overflow:hidden;background:#0a0a10;display:none}
-  .tile .fig .live iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none;background:#000;opacity:0;transition:opacity .6s}
-  .tile .fig.app .live iframe{width:1280px;height:720px}
-  .tile .fig .live.ok iframe{opacity:1}
-  .tile .fig .live .tag{position:absolute;left:10px;bottom:8px;z-index:4;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt);background:rgba(5,5,8,.8);padding:5px 8px;display:flex;gap:7px;align-items:center}
-  .tile .fig .live .tag i{width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:blink 1.8s steps(1) infinite}
+  /* ===== work: OS windows ===== */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:clamp(36px,5vh,60px)}
+  .win{display:block;position:relative;background:rgba(10,10,16,.75);border:1px solid var(--line);padding:0;transition:transform .5s var(--ease),border-color .3s,box-shadow .4s}
+  .win:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.5);box-shadow:0 30px 80px rgba(133,61,255,.18),0 0 0 1px rgba(34,211,238,.15)}
+  .win .ck{position:absolute;width:10px;height:10px;pointer-events:none;z-index:6}
+  .win .ck::before,.win .ck::after{content:"";position:absolute;background:var(--cyan);opacity:.8}
+  .win .ck::before{width:10px;height:1px}.win .ck::after{width:1px;height:10px}
+  .win .ck.tl{left:-1px;top:-1px}.win .ck.tr{right:-1px;top:-1px;transform:scaleX(-1)}.win .ck.bl{left:-1px;bottom:-1px;transform:scaleY(-1)}.win .ck.br{right:-1px;bottom:-1px;transform:scale(-1)}
+  .win .bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .win .dots{display:flex;gap:5px}.win .dots i{width:7px;height:7px;border:1px solid var(--dim);border-radius:50%}
+  .win:hover .dots i:nth-child(1){background:var(--vio);border-color:var(--vio)}.win:hover .dots i:nth-child(2){background:var(--mag);border-color:var(--mag)}.win:hover .dots i:nth-child(3){background:var(--cyan);border-color:var(--cyan)}
+  .win .path{text-transform:none;letter-spacing:.04em;color:var(--txt)}
+  .win .st{display:flex;align-items:center;gap:7px}.win .st b{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:blink 1.8s steps(1) infinite}
   @keyframes blink{50%{opacity:.3}}
-  .tile .fig.haslive .live{display:block}.tile .fig.haslive>img,.tile .fig.haslive .ph{display:none}
-  .tile .meta{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0 0}
-  .tile .meta .n{font-family:var(--disp);font-size:13px;text-transform:uppercase;letter-spacing:.02em}
-  .tile .meta .c{grid-row:2;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-  .tile .meta .g{grid-column:2;grid-row:1/3;color:var(--cyan);font-size:16px;transition:transform .2s}
-  .tile:hover .meta .g{transform:translate(3px,-3px)}
-  @media(max-width:960px){.tiles{grid-template-columns:1fr 1fr;gap:14px}}
-  @media(max-width:520px){.tiles{grid-template-columns:1fr}}
+  .win .fig{position:relative;overflow:hidden;background:#07070c;aspect-ratio:16/9;border-bottom:1px solid var(--line)}
+  .win .fig>img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+  .win .fig.app>img{object-fit:contain;background:#000}
+  .win .fig .scan{position:absolute;inset:0;pointer-events:none;z-index:3;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+  .win .fig::after{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;background:linear-gradient(transparent,rgba(34,211,238,.18),transparent);pointer-events:none;z-index:4;opacity:0}
+  .win:hover .fig::after{animation:sweep 1.4s var(--ease) 1;opacity:1}
+  @keyframes sweep{to{top:120%}}
+  .win .fig .ph{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(232,232,240,.12) 1px,transparent 1.5px) 0 0/10px 10px}
+  .win .fig.missing .ph{display:flex}.win .fig.missing>img{display:none}
+  .win .fig .ph span{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--dim);background:var(--bg);padding:5px 7px}
+  .win .fig .ph span code{color:var(--txt)}
+  .win .fig .live{position:absolute;inset:0;overflow:hidden;background:#07070c;display:none}
+  .win .fig .live iframe{position:absolute;left:0;top:0;width:1440px;height:810px;border:0;transform-origin:0 0;pointer-events:none;background:#000;opacity:0;transition:opacity .6s}
+  .win .fig.app .live iframe{width:1280px;height:720px}
+  .win .fig .live.ok iframe{opacity:1}
+  .win .fig.haslive .live{display:block}.win .fig.haslive>img,.win .fig.haslive .ph{display:none}
+  .win .foot{display:grid;grid-template-columns:1fr auto;gap:3px 14px;padding:14px 16px 16px;align-items:center}
+  .win .foot .n{font-family:var(--disp);font-size:13px;text-transform:uppercase;letter-spacing:.02em}
+  .win .foot .c{grid-row:2;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .win .foot .u{grid-column:2;grid-row:1;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--dim);text-align:right}
+  .win .foot .g{grid-column:2;grid-row:2;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);text-align:right;opacity:.6;transition:opacity .2s}
+  .win:hover .foot .g{opacity:1}
+  @media(max-width:860px){.tiles{grid-template-columns:1fr;gap:18px}}
   /* ===== services ===== */
   .caps{border-top:1px solid var(--line)}
   .cap{display:grid;grid-template-columns:90px 1fr 1fr;gap:24px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line2);position:relative;transition:padding .3s var(--ease)}
@@ -294,40 +303,52 @@
 
 <!-- ===== WORK ===== -->
 <section id="work" class="sec space">
-  <div class="kick"><span class="lab"><i>[03]</i>Work</span><span class="lab">Four live builds · click any</span></div>
+  <div class="kick"><span class="lab"><i>[03]</i>Work</span><span class="lab">4 windows · all live</span></div>
   <h2 class="rv">Done for <span class="grad">real people.</span></h2>
   <div class="tiles">
-    <a class="tile" href="https://bearriverconstruction.com" target="_blank" rel="noopener" data-site="bearriver">
+    <a class="win" href="https://bearriverconstruction.com" target="_blank" rel="noopener" data-site="bearriver">
+      <i class="ck tl"></i><i class="ck tr"></i><i class="ck bl"></i><i class="ck br"></i>
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">~/work/bear-river</span><span class="st"><b></b>online</span></div>
       <div class="fig">
-        <div class="live"><iframe data-src="https://bearriverconstruction.com" title="bearriverconstruction.com live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe><span class="tag"><i></i>live</span></div>
+        <div class="live"><iframe data-src="https://bearriverconstruction.com" title="bearriverconstruction.com live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe></div>
         <img src="work/bearriver.webp" alt="Bear River Construction" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('missing')">
         <div class="ph"><span>screenshot → <code>work/bearriver.webp</code></span></div>
+        <div class="scan"></div>
       </div>
-      <div class="meta"><span class="n">Bear River Construction</span><span class="c">Business website</span><span class="g">↗</span></div>
+      <div class="foot"><span class="n">Bear River Construction</span><span class="c">Business website</span><span class="u">bearriverconstruction.com</span><span class="g">open ↗</span></div>
     </a>
-    <a class="tile" href="https://joinbrypto.com" target="_blank" rel="noopener" data-site="brypto">
+    <a class="win" href="https://joinbrypto.com" target="_blank" rel="noopener" data-site="brypto">
+      <i class="ck tl"></i><i class="ck tr"></i><i class="ck bl"></i><i class="ck br"></i>
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">~/work/brypto</span><span class="st"><b></b>online</span></div>
       <div class="fig">
-        <div class="live"><iframe data-src="https://joinbrypto.com" title="joinbrypto.com live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe><span class="tag"><i></i>live</span></div>
+        <div class="live"><iframe data-src="https://joinbrypto.com" title="joinbrypto.com live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe></div>
         <img src="work/brypto.webp" alt="Brypto" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('missing')">
         <div class="ph"><span>screenshot → <code>work/brypto.webp</code></span></div>
+        <div class="scan"></div>
       </div>
-      <div class="meta"><span class="n">Brypto</span><span class="c">Community + Discord bot</span><span class="g">↗</span></div>
+      <div class="foot"><span class="n">Brypto</span><span class="c">Community + Discord bot</span><span class="u">joinbrypto.com</span><span class="g">open ↗</span></div>
     </a>
-    <a class="tile" href="https://strawberrystreetevents.com" target="_blank" rel="noopener" data-site="strawberry">
+    <a class="win" href="https://strawberrystreetevents.com" target="_blank" rel="noopener" data-site="strawberry">
+      <i class="ck tl"></i><i class="ck tr"></i><i class="ck bl"></i><i class="ck br"></i>
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">~/work/strawberry-street</span><span class="st"><b></b>online</span></div>
       <div class="fig">
-        <div class="live"><iframe data-src="https://strawberrystreetevents.com" title="strawberrystreetevents.com live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe><span class="tag"><i></i>live</span></div>
+        <div class="live"><iframe data-src="https://strawberrystreetevents.com" title="strawberrystreetevents.com live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe></div>
         <img src="work/strawberry.webp" alt="Strawberry Street Events" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('missing')">
         <div class="ph"><span>screenshot → <code>work/strawberry.webp</code></span></div>
+        <div class="scan"></div>
       </div>
-      <div class="meta"><span class="n">Strawberry Street Events</span><span class="c">Business website</span><span class="g">↗</span></div>
+      <div class="foot"><span class="n">Strawberry Street Events</span><span class="c">Business website</span><span class="u">strawberrystreetevents.com</span><span class="g">open ↗</span></div>
     </a>
-    <a class="tile" href="https://ghoulpoker.com" target="_blank" rel="noopener" data-site="ghoul">
+    <a class="win" href="https://ghoulpoker.com" target="_blank" rel="noopener" data-site="ghoul">
+      <i class="ck tl"></i><i class="ck tr"></i><i class="ck bl"></i><i class="ck br"></i>
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">~/work/ghoul-poker</span><span class="st"><b></b>online</span></div>
       <div class="fig app">
-        <div class="live"><iframe data-src="https://ghoulpoker.com" title="ghoulpoker.com live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe><span class="tag"><i></i>live</span></div>
+        <div class="live"><iframe data-src="https://ghoulpoker.com" title="ghoulpoker.com live" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe></div>
         <img src="work/ghoul.webp" alt="Ghoul Poker" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('missing')">
         <div class="ph"><span>screenshot → <code>work/ghoul.webp</code></span></div>
+        <div class="scan"></div>
       </div>
-      <div class="meta"><span class="n">Ghoul Poker</span><span class="c">Multiplayer web app</span><span class="g">↗</span></div>
+      <div class="foot"><span class="n">Ghoul Poker</span><span class="c">Multiplayer web app</span><span class="u">ghoulpoker.com</span><span class="g">open ↗</span></div>
     </a>
   </div>
 </section>
@@ -422,7 +443,7 @@
   })}
   // live previews
   if(innerWidth>900&&!rm){
-    const figs=[...document.querySelectorAll('.tile .fig')];
+    const figs=[...document.querySelectorAll('.win .fig')];
     const fit=()=>figs.forEach(f=>{const fr=f.querySelector('iframe');if(!fr)return;fr.style.transform=`scale(${f.clientWidth/parseInt(getComputedStyle(fr).width)})`});
     const lio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const f=e.target,fr=f.querySelector('iframe');lio.unobserve(f);
       f.classList.add('haslive');fr.src=fr.dataset.src;fr.addEventListener('load',()=>f.querySelector('.live').classList.add('ok'));
@@ -469,7 +490,7 @@
     emblem.add(shadow,glow,main);
     // orbital light riding the ring in the artwork (ellipse fitted to the image)
     const orbLight=new THREE.PointLight(0x22d3ee,2.5,900,1.2); scene.add(orbLight);
-    const orbDot=new THREE.Mesh(new THREE.SphereGeometry(5,12,12),new THREE.MeshBasicMaterial({color:0xcffaff,toneMapped:false})); emblem.add(orbDot);
+    const orbDot=new THREE.Object3D(); emblem.add(orbDot);
     const ring={cx:-.02*LW,cy:.12*LH,rx:.47*LW,ry:.19*LH,rot:-.17};
     const emblemRoot=new THREE.Group(); emblemRoot.add(emblem); scene.add(emblemRoot);
     const S=.7; emblemRoot.scale.setScalar(S); emblemRoot.position.set(0,320,0);
@@ -574,8 +595,7 @@
       // orbital light around the ring in the artwork
       const a=t*.7, ca=Math.cos(ring.rot), sa=Math.sin(ring.rot), ex=Math.cos(a)*ring.rx, ey=Math.sin(a)*ring.ry;
       orbDot.position.set(ring.cx+ex*ca-ey*sa, ring.cy+ex*sa+ey*ca, 30);
-      orbDot.visible=Math.sin(a)>-.15; // dip behind the letters on the near side
-      orbDot.getWorldPosition(orbLight.position); orbLight.intensity=orbDot.visible?2.5:0;
+      orbDot.getWorldPosition(orbLight.position); orbLight.intensity=Math.sin(a)>-.15?2.5:0;
       // camera: cursor parallax + scroll travel
       cam.position.x=mx*60; cam.position.y=-my*30-scrollT*380; cam.position.z=1500-scrollT*500+(1-ie)*300;
       cam.lookAt(0,140-scrollT*300,0);
